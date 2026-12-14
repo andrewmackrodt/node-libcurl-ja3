@@ -4,6 +4,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [5.3.0] - 2026-12-14
+
+### Breaking Change
+- Dropped support for Node.js 20; minimum required Node.js version is now `>=22`
+
+### Added
+- Prebuilt binaries and support for Node.js 26 Lithium (prebuilt binaries provided for Node.js 22, 24, and 26)
+- Support for new `curl-impersonate` options (`CURLOPT_SPLIT_COOKIES`, `CURLOPT_FORM_BOUNDARY`, `CURLOPT_HTTPHEADER_ORDER`, `CURLOPT_HTTP3_*`, `CURLOPT_QUIC_*`, `CURLOPT_WS_*`, `CURLOPT_TLS_TRUST_ANCHORS`, `CURLOPT_TLS_GREASE_SIGALGS`)
+- ML-DSA signature hash algorithms (`mldsa44`, `mldsa65`, `mldsa87`)
+
+### Changed
+- Updated default impersonate profiles to:
+  - Chrome 154
+  - Edge 154
+  - Firefox 160.0
+  - Safari 27.0
+- Updated `libcurl` to `8.23.0`
+- Updated `curl-impersonate` to `2.4.2` (migrated build script to CMake superbuild)
+- Upgraded CI runners to `ubuntu-24.04` and `macos-26`
+
+### Fixed
+- Fixed `Easy::CbHstsRead` writing a dangling pointer to `sts->name` instead of copying into libcurl's buffer
+- Fixed `Easy` instance accessor unwrapping on Node.js 26 (V8 14+)
+
 ## [5.2.2] - 2026-02-12
 
 ### Fixed
@@ -493,6 +517,7 @@ Special Thanks to [@koskokos2](https://github.com/koskokos2) for their contribut
 - Improved code style, started using prettier
 ## [1.2.0] - 2017-08-28
 
+[5.3.0]: https://github.com/andrewmackrodt/node-libcurl-ja3/compare/v5.2.2...v5.3.0
 [5.2.2]: https://github.com/andrewmackrodt/node-libcurl-ja3/compare/v5.2.1...v5.2.2
 [5.2.1]: https://github.com/andrewmackrodt/node-libcurl-ja3/compare/v5.2.0...v5.2.1
 [5.2.0]: https://github.com/andrewmackrodt/node-libcurl-ja3/compare/v5.1.1...v5.2.0
