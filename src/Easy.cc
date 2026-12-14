@@ -957,7 +957,7 @@ int Easy::CbHstsRead(CURL* handle, struct curl_hstsentry* sts, void* userdata) {
 
         Nan::CopyablePersistentTraits<v8::Object>::CopyablePersistent persistentValue;
 
-        persistentValue.Reset(Nan::GetCurrentContext()->GetIsolate(), idxValueAsObject);
+        persistentValue.Reset(v8::Isolate::GetCurrent(), idxValueAsObject);
 
         obj->hstsReadCache.push_back(persistentValue);
       }
@@ -1020,7 +1020,7 @@ int Easy::CbHstsRead(CURL* handle, struct curl_hstsentry* sts, void* userdata) {
         return returnValue;
       }
 
-      sts->name = *hostStrValue;
+      memcpy(sts->name, *hostStrValue, static_cast<size_t>(hostStrValue.length()) + 1);
       sts->includeSubDomains = Nan::To<bool>(includeSubDomainsPropertyValueChecked).FromJust();
 
       if (expirePropertyValueChecked->IsString()) {
@@ -1413,8 +1413,8 @@ NAN_MODULE_INIT(Easy::Initialize) {
   // Easy js "class" function template initialization
   v8::Local<v8::FunctionTemplate> tmpl = Nan::New<v8::FunctionTemplate>(Easy::New);
   tmpl->SetClassName(Nan::New("Easy").ToLocalChecked());
-  tmpl->InstanceTemplate()->SetInternalFieldCount(1);
-  v8::Local<v8::ObjectTemplate> proto = tmpl->PrototypeTemplate();
+  v8::Local<v8::ObjectTemplate> instance = tmpl->InstanceTemplate();
+  instance->SetInternalFieldCount(1);
 
   // prototype methods
   Nan::SetPrototypeMethod(tmpl, "setOpt", Easy::SetOpt);
@@ -1435,16 +1435,16 @@ NAN_MODULE_INIT(Easy::Initialize) {
   Nan::SetMethod(tmpl, "strError", Easy::StrError);
 
   // Instance accessors
-  Nan::SetAccessor(proto, Nan::New("id").ToLocalChecked(), Easy::IdGetter, 0,
-                   v8::Local<v8::Value>(), v8::DEFAULT, v8::ReadOnly);
-  Nan::SetAccessor(proto, Nan::New("isInsideMultiHandle").ToLocalChecked(),
-                   Easy::IsInsideMultiHandleGetter, 0, v8::Local<v8::Value>(), v8::DEFAULT,
-                   v8::ReadOnly);
-  Nan::SetAccessor(proto, Nan::New("isMonitoringSockets").ToLocalChecked(),
-                   Easy::IsMonitoringSocketsGetter, 0, v8::Local<v8::Value>(), v8::DEFAULT,
-                   v8::ReadOnly);
-  Nan::SetAccessor(proto, Nan::New("isOpen").ToLocalChecked(), Easy::IsOpenGetter, 0,
-                   v8::Local<v8::Value>(), v8::DEFAULT, v8::ReadOnly);
+  Nan::SetAccessor(instance, Nan::New("id").ToLocalChecked(), Easy::IdGetter, 0,
+                   v8::Local<v8::Value>(), NODE_LIBCURL_ACCESS_CONTROL_DEFAULT, v8::ReadOnly);
+  Nan::SetAccessor(instance, Nan::New("isInsideMultiHandle").ToLocalChecked(),
+                   Easy::IsInsideMultiHandleGetter, 0, v8::Local<v8::Value>(),
+                   NODE_LIBCURL_ACCESS_CONTROL_DEFAULT, v8::ReadOnly);
+  Nan::SetAccessor(instance, Nan::New("isMonitoringSockets").ToLocalChecked(),
+                   Easy::IsMonitoringSocketsGetter, 0, v8::Local<v8::Value>(),
+                   NODE_LIBCURL_ACCESS_CONTROL_DEFAULT, v8::ReadOnly);
+  Nan::SetAccessor(instance, Nan::New("isOpen").ToLocalChecked(), Easy::IsOpenGetter, 0,
+                   v8::Local<v8::Value>(), NODE_LIBCURL_ACCESS_CONTROL_DEFAULT, v8::ReadOnly);
 
   Easy::constructor.Reset(tmpl);
 

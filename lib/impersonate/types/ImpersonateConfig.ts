@@ -14,6 +14,8 @@ export interface ImpersonateConfig {
   signatureHashes?: string
   compressed?: boolean
   httpVersion?: CurlHttpVersion
+  httpHeaderOrder?: string
+  http2NoPriority?: boolean
   http2PseudoHeadersOrder?: string
   http2Settings?: string
   http2StreamExclusive?: number
@@ -21,20 +23,24 @@ export interface ImpersonateConfig {
   http2WindowUpdate?: number
   alps?: boolean
   ech?: string
+  formBoundary?: string
+  splitCookies?: boolean
   sslCertCompression?: string
   tlsDelegatedCredentials?: string
   tlsExtensionOrder?: string
   tlsGrease?: boolean
+  tlsGreaseSigalgs?: boolean
   tlsKeySharesLimit?: number
   tlsPermuteExtensions?: boolean
   tlsRecordSizeLimit?: number
   tlsSessionTicket?: boolean
   tlsSignedCertTimestamps?: boolean
+  tlsTrustAnchors?: string
   tlsUseNewAlpsCodepoint?: boolean
 }
 
 export interface VariantImpersonateConfig {
   fingerprint?: Fingerprint
-  override?: ImpersonateConfig
+  override?: Partial<ImpersonateConfig>
   version?: string
 }

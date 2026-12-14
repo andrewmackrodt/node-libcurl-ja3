@@ -4,6 +4,8 @@ const optionKindMap = {
   stringList: [
     'CONNECT_TO',
     'HTTP200ALIASES',
+    'HTTP3_HTTPHEADER',
+    'HTTPBASEHEADER',
     'HTTPHEADER',
     'MAIL_RCPT',
     'PROXYHEADER',
@@ -12,6 +14,7 @@ const optionKindMap = {
     'QUOTE',
     'RESOLVE',
     'TELNETOPTIONS',
+    'WS_HTTPHEADER',
   ],
   blob: [
     'CAINFO_BLOB',

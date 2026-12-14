@@ -18,7 +18,7 @@ perform TLS and HTTP handshakes that are identical to that of a real browser.
 - Linux 64-bit (glibc based)
 - macOS Apple Silicon (M1+)
 
-Prebuilt binaries are provided for Node.js `20`, `22` and `24`. Any other version has not been tested and will need an
+Prebuilt binaries are provided for Node.js `22`, `24` and `26`. Any other version has not been tested and will need an
 environment capable of building the native module. Refer to [Important Notes on Prebuilt Binaries / Direct Installation](#important-notes-on-prebuilt-binaries--direct-installation)
 for a list of required system packages.
 
@@ -68,10 +68,10 @@ yarn add node-libcurl-ja3
 
 The following browser fingerprints are pre-configured:
 
-- Chrome 143
-- Edge 143
-- Firefox 144.0
-- Safari 18.6
+- Chrome 154
+- Edge 154
+- Firefox 160.0
+- Safari 27.0
 
 To learn how to configure custom impersonation options, refer to the folder [lib/impersonate/browser](./lib/impersonate/browser).
 
@@ -276,9 +276,9 @@ Installing with `yarn add node-libcurl-ja3` or `npm install node-libcurl-ja3` sh
 
 The prebuilt binary is statically built with the following library versions, features and protocols:
 ```
-Versions: libcurl/8.15.0-IMPERSONATE BoringSSL zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 c-ares/1.34.5 nghttp2/1.63.0 ngtcp2/1.11.0 nghttp3/1.9.0
-Protocols: dict file ftp ftps gopher gophers http https imap imaps ipfs ipns mqtt pop3 pop3s rtsp smb smbs smtp smtps telnet tftp ws wss
-Features: alt-svc AsynchDNS brotli ECH HSTS HTTP2 HTTP3 HTTPS-proxy HTTPSRR IPv6 Largefile libz NTLM SSL SSLS-EXPORT threadsafe UnixSockets zstd
+Versions: libcurl/8.23.0-IMPERSONATE BoringSSL zlib/1.4 brotli/1.2.1 zstd/1.6.0 c-ares/1.34.9 nghttp2/1.63.0 ngtcp2/1.20.0 nghttp3/1.15.0 curl-impersonate/2.4.2
+Protocols: dict file ftp ftps gopher gophers http https imap imaps ipfs ipns mqtt mqtts pop3 pop3s rtsp smtp smtps telnet tftp ws wss
+Features: alt-svc AsynchDNS brotli ECH HSTS HTTP2 HTTP3 HTTPS-proxy HTTPSRR IPv6 Largefile libz proxy-HTTP3 SSL SSLS-EXPORT threadsafe UnixSockets zstd
 ```
 
 If there is no prebuilt binary available that matches your system, or if the installation fails, then you will need an environment capable of compiling Node.js addons, which means:
@@ -311,7 +311,7 @@ The built binaries do not have support for `GSASL`, `GSS-API`, `HTTP3`, `IDN`, `
 
 If you are on a debian based system, install the required dependencies by running:
 ```bash
-sudo apt install -qqy autoconf automake build-essential cmake curl libtool ninja-build pkg-config
+sudo apt install -qqy build-essential cmake curl ninja-build patch pkg-config
 ```
 
 Users for other distributions will need to find the equivalent packages and install via your package manager.
@@ -335,7 +335,7 @@ xcode-select --install
 
 Finally, install the remaining packages using homebrew:
 ```sh
-brew install automake bash cmake libtool make meson ninja
+brew install bash cmake make ninja
 ```
 
 ## Contributing

@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd -P)/.."
 
-CURL_IMPERSONATE_VERSION="1.2.5"
+CURL_IMPERSONATE_VERSION="2.4.2"
 
 # no action required if binding exists
 if [[ -f lib/binding/node_libcurl_ja3.node ]]; then
@@ -10,7 +10,7 @@ if [[ -f lib/binding/node_libcurl_ja3.node ]]; then
 fi
 
 fetch_curl_impersonate_source() {
-  if [[ -f deps/curl-impersonate/configure ]]; then
+  if [[ -f deps/curl-impersonate/CMakeLists.txt ]]; then
     return
   fi
   if [[ -d .git ]] && [[ -f .gitmodules ]]; then

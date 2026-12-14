@@ -91,6 +91,14 @@ export function getCurlOptionsFromBrowserConfig(
     curlOptions.HTTP_VERSION = config.httpVersion
   }
 
+  if (config.httpHeaderOrder) {
+    curlOptions.HTTPHEADER_ORDER = config.httpHeaderOrder
+  }
+
+  if (typeof config.http2NoPriority === 'boolean') {
+    curlOptions.HTTP2_NO_PRIORITY = Number(config.http2NoPriority)
+  }
+
   if (config.http2PseudoHeadersOrder) {
     curlOptions.HTTP2_PSEUDO_HEADERS_ORDER = config.http2PseudoHeadersOrder
   }
@@ -120,6 +128,14 @@ export function getCurlOptionsFromBrowserConfig(
     curlOptions.ECH = config.ech
   }
 
+  if (config.formBoundary) {
+    curlOptions.FORM_BOUNDARY = config.formBoundary
+  }
+
+  if (typeof config.splitCookies === 'boolean') {
+    curlOptions.SPLIT_COOKIES = Number(config.splitCookies)
+  }
+
   if (config.sslCertCompression) {
     curlOptions.SSL_CERT_COMPRESSION = config.sslCertCompression
   }
@@ -134,6 +150,10 @@ export function getCurlOptionsFromBrowserConfig(
 
   if (typeof config.tlsGrease === 'boolean') {
     curlOptions.TLS_GREASE = Number(config.tlsGrease)
+  }
+
+  if (typeof config.tlsGreaseSigalgs === 'boolean') {
+    curlOptions.TLS_GREASE_SIGALGS = Number(config.tlsGreaseSigalgs)
   }
 
   if (typeof config.tlsKeySharesLimit === 'number') {
@@ -156,6 +176,10 @@ export function getCurlOptionsFromBrowserConfig(
     curlOptions.TLS_SIGNED_CERT_TIMESTAMPS = Number(
       config.tlsSignedCertTimestamps,
     )
+  }
+
+  if (config.tlsTrustAnchors) {
+    curlOptions.TLS_TRUST_ANCHORS = config.tlsTrustAnchors
   }
 
   if (typeof config.tlsUseNewAlpsCodepoint === 'boolean') {

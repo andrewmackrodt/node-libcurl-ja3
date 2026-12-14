@@ -6,16 +6,23 @@ export enum ChromeBrowser {
   Chrome136 = 'chrome136',
   Chrome142 = 'chrome142',
   Chrome143 = 'chrome143',
-  Chrome = 'chrome143',
+  Chrome154 = 'chrome154',
+  Chrome = 'chrome154',
 }
 
-export const DEFAULT_CHROME_FINGERPRINT = {
+const LEGACY_CHROME_FINGERPRINT = {
   ja3: '771,4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53,0-5-10-11-13-16-18-23-27-35-43-45-51-17613-65037-65281,4588-29-23-24,0',
   ja4: 't13d1516h2_1301,1302,1303,c02b,c02f,c02c,c030,cca9,cca8,c013,c014,009c,009d,002f,0035_44cd,fe0d,0012,000a,0005,0017,ff01,001b,002b,0010,000b,000d,0000,0023,002d,0033_0403,0804,0401,0503,0805,0501,0806,0601',
   akami: '1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p',
 }
 
-export const DEFAULT_CHROME_VERSION = '143'
+export const DEFAULT_CHROME_FINGERPRINT = {
+  ja3: '771,4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53,0-5-10-11-13-16-18-23-27-35-43-45-51-17613-51764-65037-65281,4588-29-23-24,0',
+  ja4: 't13d1517h2_1301,1302,1303,c02b,c02f,c02c,c030,cca9,cca8,c013,c014,009c,009d,002f,0035_44cd,ca34,fe0d,0012,000a,0005,0017,ff01,001b,002b,0010,000b,000d,0000,0023,002d,0033_0904,0905,0906,0403,0804,0401,0503,0805,0501,0806,0601',
+  akami: '1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p',
+}
+
+export const DEFAULT_CHROME_VERSION = '154'
 
 export function getChromeConfig(config?: VariantImpersonateConfig) {
   const version = config?.version ?? DEFAULT_CHROME_VERSION
@@ -42,7 +49,11 @@ export function getChromeConfig(config?: VariantImpersonateConfig) {
       http2StreamWeight: 256,
       sslCertCompression: 'brotli',
       tlsGrease: true,
+      tlsGreaseSigalgs: true,
+      tlsKeySharesLimit: 2,
       tlsPermuteExtensions: true,
+      tlsTrustAnchors:
+        '44947.2.1,44947.2.6,44947.2.13,44947.2.14,44947.2.15,44947.2.18,44947.2.19,44947.2.20,52580.200109.1.7,52580.200109.1.8,52580.200109.1.9,52580.200109.1.10,52580.200109.1.11,52580.200109.1.12,52580.200109.1.13,52580.200109.1.18,52580.200109.1.19,11129.9.1,11129.9.4,11129.9.5,11129.9.6,11129.9.7,11129.9.8,11129.9.10,11129.9.11,11129.9.12,11129.9.13,11129.9.15',
     },
     parseFingerprint(
       deepMerge(DEFAULT_CHROME_FINGERPRINT, config?.fingerprint ?? {}),
@@ -53,7 +64,20 @@ export function getChromeConfig(config?: VariantImpersonateConfig) {
 
 export const CHROME_BROWSER_CONFIGS: Record<ChromeBrowser, ImpersonateConfig> =
   {
-    [ChromeBrowser.Chrome136]: getChromeConfig({ version: '136' }),
-    [ChromeBrowser.Chrome142]: getChromeConfig({ version: '142' }),
-    [ChromeBrowser.Chrome143]: getChromeConfig(),
+    [ChromeBrowser.Chrome136]: getChromeConfig({
+      version: '136',
+      fingerprint: LEGACY_CHROME_FINGERPRINT,
+      override: { tlsGreaseSigalgs: false, tlsTrustAnchors: '' },
+    }),
+    [ChromeBrowser.Chrome142]: getChromeConfig({
+      version: '142',
+      fingerprint: LEGACY_CHROME_FINGERPRINT,
+      override: { tlsGreaseSigalgs: false, tlsTrustAnchors: '' },
+    }),
+    [ChromeBrowser.Chrome143]: getChromeConfig({
+      version: '143',
+      fingerprint: LEGACY_CHROME_FINGERPRINT,
+      override: { tlsGreaseSigalgs: false, tlsTrustAnchors: '' },
+    }),
+    [ChromeBrowser.Chrome154]: getChromeConfig(),
   }

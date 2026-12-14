@@ -9,11 +9,11 @@ on:
       - '**'
 
 env:
-  PRIMARY_NODE_VERSION: 24
+  PRIMARY_NODE_VERSION: 26
 
 jobs:
   lint:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,11 +37,11 @@ jobs:
       matrix:
         os:
           - macos-15
-          - ubuntu-22.04
+          - ubuntu-24.04
         node:
-          - 20
           - 22
           - 24
+          - 26
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -114,11 +114,11 @@ jobs:
         run: |
           export DEBIAN_FRONTEND=noninteractive
           sudo -E apt update -qqy
-          sudo -E apt install -qqy autoconf automake build-essential cmake curl libtool ninja-build pkg-config
+          sudo -E apt install -qqy build-essential cmake curl ninja-build patch pkg-config
 
       - if: runner.os == 'macOS'
         name: Install build packages on macOS
-        run: brew install automake bash libtool make meson ninja
+        run: brew install bash cmake make ninja
 
       - name: Yarn
         run: npm_config_build_from_source=true yarn install --frozen-lockfile
@@ -164,7 +164,7 @@ jobs:
       - name: Rename curl-impersonate build tarball
         run: mv deps/curl-impersonate/build/curl-impersonate.tar.gz 'build/${{ steps.prepare-env.outputs.curl_impersonate_artifact }}.tar.gz'
 
-      - if: matrix.node == '24'
+      - if: matrix.node == '26'
         name: Upload curl-impersonate build tarball
         uses: actions/upload-artifact@v4
         with:
@@ -185,7 +185,7 @@ jobs:
           path: build/${{ steps.prepare-env.outputs.binding_artifact }}.tar.gz
           if-no-files-found: error
 
-      - if: runner.os == 'Linux' && matrix.node == '24'
+      - if: runner.os == 'Linux' && matrix.node == '26'
         name: Create package tarball
         run: |
           npm pack
@@ -196,7 +196,7 @@ jobs:
           mv package node-libcurl-ja3
           tar zcf '${{ steps.prepare-env.outputs.package_artifact }}.tar.gz' node-libcurl-ja3
 
-      - if: runner.os == 'Linux' && matrix.node == '24'
+      - if: runner.os == 'Linux' && matrix.node == '26'
         name: Upload package tarball
         uses: actions/upload-artifact@v4
         with:

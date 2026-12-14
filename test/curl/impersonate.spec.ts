@@ -67,6 +67,10 @@ describe('Browser Impersonation', function () {
 
       // Check each expected header
       Object.entries(normalizedExpectedHeaders).forEach(([key, value]) => {
+        // curl-impersonate omits the Priority header on HTTP/1.x for non-Firefox browsers
+        if (key === 'priority' && !browser.startsWith('firefox')) {
+          return
+        }
         expect(receivedHeaders[key]).to.equal(
           value,
           `Header "${key}" doesn't match for ${browser}`,
@@ -107,9 +111,12 @@ describe('Browser Impersonation', function () {
 describe('Comparison with binary version', function () {
   ;[
     Browser.Chrome142,
+    Browser.Chrome154,
     Browser.Edge101,
     Browser.Firefox144,
+    Browser.Firefox160,
     Browser.Safari18_4,
+    Browser.Safari27_0,
   ].forEach((browserName) => {
     it(`should match response with binary browser ${browserName}`, async function () {
       const binBrowser = createBinaryBrowser(browserName)

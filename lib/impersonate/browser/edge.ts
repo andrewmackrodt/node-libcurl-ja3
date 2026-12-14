@@ -8,10 +8,11 @@ export enum EdgeBrowser {
   Edge101 = 'edge101',
   Edge142 = 'edge142',
   Edge143 = 'edge143',
-  Edge = 'edge143',
+  Edge154 = 'edge154',
+  Edge = 'edge154',
 }
 
-export const DEFAULT_EDGE_VERSION = '143'
+export const DEFAULT_EDGE_VERSION = '154'
 
 export function getEdgeConfig(config?: VariantImpersonateConfig) {
   const version = config?.version ?? DEFAULT_EDGE_VERSION
@@ -62,5 +63,6 @@ export const EDGE_BROWSER_CONFIGS: Record<EdgeBrowser, ImpersonateConfig> = {
     tlsVersion: CurlSslVersion.TlsV1_2,
   },
   [EdgeBrowser.Edge142]: getEdgeConfig({ version: '142' }),
-  [EdgeBrowser.Edge143]: getEdgeConfig(),
+  [EdgeBrowser.Edge143]: getEdgeConfig({ version: '143' }),
+  [EdgeBrowser.Edge154]: getEdgeConfig(),
 }

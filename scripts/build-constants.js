@@ -221,7 +221,176 @@ const run = async () => {
         constantNameCamelCase: 'proxyCredentialNoReuse',
         description:
           'curl-impersonate: Do not reuse TLS sessions or connections from different proxy credentials.',
-        url: 'https://github.com/lexiforest/curl-impersonate/blob/2447279b1a388ba907f4bfe4fe02aadd1dc24376/patches/curl.patch#L191',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1050',
+      },
+      {
+        constantOriginal: 'CURLOPT_SPLIT_COOKIES',
+        constantName: 'SPLIT_COOKIES',
+        constantNameCamelCase: 'splitCookies',
+        description:
+          'curl-impersonate: Split cookies into separate Cookie headers.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1053',
+      },
+      {
+        constantOriginal: 'CURLOPT_FORM_BOUNDARY',
+        constantName: 'FORM_BOUNDARY',
+        constantNameCamelCase: 'formBoundary',
+        description:
+          'curl-impersonate: Set multipart/form-data boundary style.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1056',
+      },
+      {
+        constantOriginal: 'CURLOPT_HTTP3_PSEUDO_HEADERS_ORDER',
+        constantName: 'HTTP3_PSEUDO_HEADERS_ORDER',
+        constantNameCamelCase: 'http3PseudoHeadersOrder',
+        description:
+          'curl-impersonate: Set the order of the HTTP/3 pseudo headers. ' +
+          "The value must contain the letters 'm', 'a', 's', 'p' " +
+          'representing the pseudo-headers ":method", ":authority", ":scheme", ":path" ' +
+          'in the desired order of appearance in the HTTP/3 HEADERS frame.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1067',
+      },
+      {
+        constantOriginal: 'CURLOPT_HTTP3_SETTINGS',
+        constantName: 'HTTP3_SETTINGS',
+        constantNameCamelCase: 'http3Settings',
+        description:
+          'curl-impersonate: HTTP3 settings frame keys and values, format: 1:v;6:v;7:v.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1070',
+      },
+      {
+        constantOriginal: 'CURLOPT_QUIC_TRANSPORT_PARAMETERS',
+        constantName: 'QUIC_TRANSPORT_PARAMETERS',
+        constantNameCamelCase: 'quicTransportParameters',
+        description:
+          'curl-impersonate: QUIC transport parameters, format: id:value;id:value.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1073',
+      },
+      {
+        constantOriginal: 'CURLOPT_HTTP3_SIG_HASH_ALGS',
+        constantName: 'HTTP3_SIG_HASH_ALGS',
+        constantNameCamelCase: 'http3SigHashAlgs',
+        description:
+          'curl-impersonate: Signature hash algorithms for HTTP/3 (QUIC TLS). ' +
+          'If set, used instead of CURLOPT_SSL_SIGNATURE_ALGORITHMS for QUIC connections.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1078',
+      },
+      {
+        constantOriginal: 'CURLOPT_HTTP3_TLS_EXTENSION_ORDER',
+        constantName: 'HTTP3_TLS_EXTENSION_ORDER',
+        constantNameCamelCase: 'http3TlsExtensionOrder',
+        description:
+          'curl-impersonate: TLS extension order for HTTP/3 (QUIC TLS). ' +
+          'If set, used instead of CURLOPT_TLS_EXTENSION_ORDER for QUIC connections.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1082',
+      },
+      {
+        constantOriginal: 'CURLOPT_HTTPHEADER_ORDER',
+        constantName: 'HTTPHEADER_ORDER',
+        constantNameCamelCase: 'httpHeaderOrder',
+        description:
+          'curl-impersonate: Comma-separated order for normal HTTP headers.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1085',
+      },
+      {
+        constantOriginal: 'CURLOPT_HTTP3_HTTPHEADER',
+        constantName: 'HTTP3_HTTPHEADER',
+        constantNameCamelCase: 'http3HttpHeader',
+        description:
+          'curl-impersonate: HTTP/3-specific custom HTTP headers. ' +
+          'If set, used instead of CURLOPT_HTTPHEADER for HTTP/3 connections.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1089',
+      },
+      {
+        constantOriginal: 'CURLOPT_HTTP3_HTTPHEADER_ORDER',
+        constantName: 'HTTP3_HTTPHEADER_ORDER',
+        constantNameCamelCase: 'http3HttpHeaderOrder',
+        description:
+          'curl-impersonate: HTTP/3-specific order for normal HTTP headers.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1092',
+      },
+      {
+        constantOriginal: 'CURLOPT_HTTP3_SSL_EC_CURVES',
+        constantName: 'HTTP3_SSL_EC_CURVES',
+        constantNameCamelCase: 'http3SslEcCurves',
+        description: 'curl-impersonate: HTTP/3-specific EC curves.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1095',
+      },
+      {
+        constantOriginal: 'CURLOPT_WS_HTTPHEADER',
+        constantName: 'WS_HTTPHEADER',
+        constantNameCamelCase: 'wsHttpHeader',
+        description:
+          'curl-impersonate: WebSocket-specific custom HTTP headers. ' +
+          'If set, used instead of CURLOPT_HTTPHEADER for ws:// and wss://.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1099',
+      },
+      {
+        constantOriginal: 'CURLOPT_WS_HTTPHEADER_ORDER',
+        constantName: 'WS_HTTPHEADER_ORDER',
+        constantNameCamelCase: 'wsHttpHeaderOrder',
+        description:
+          'curl-impersonate: WebSocket-specific order for normal HTTP headers.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1102',
+      },
+      {
+        constantOriginal: 'CURLOPT_WS_SSL_DISABLE_TICKET',
+        constantName: 'WS_SSL_DISABLE_TICKET',
+        constantNameCamelCase: 'wsSslDisableTicket',
+        description:
+          'curl-impersonate: Disable WebSocket TLS session ticket extension.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1105',
+      },
+      {
+        constantOriginal: 'CURLOPT_WS_SSL_CERT_COMPRESSION',
+        constantName: 'WS_SSL_CERT_COMPRESSION',
+        constantNameCamelCase: 'wsSslCertCompression',
+        description:
+          'curl-impersonate: WebSocket-specific TLS certificate compression.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1108',
+      },
+      {
+        constantOriginal: 'CURLOPT_QUIC_CID_LENGTH',
+        constantName: 'QUIC_CID_LENGTH',
+        constantNameCamelCase: 'quicCidLength',
+        description:
+          'curl-impersonate: QUIC initial connection ID length profile.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1111',
+      },
+      {
+        constantOriginal: 'CURLOPT_HTTP3_SSL_PERMUTE_EXTENSIONS',
+        constantName: 'HTTP3_SSL_PERMUTE_EXTENSIONS',
+        constantNameCamelCase: 'http3SslPermuteExtensions',
+        description:
+          'curl-impersonate: HTTP/3-specific BoringSSL extension permutation. ' +
+          '-1 inherits CURLOPT_SSL_PERMUTE_EXTENSIONS, 0 disables, 1 enables.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1115',
+      },
+      {
+        constantOriginal: 'CURLOPT_TLS_TRUST_ANCHORS',
+        constantName: 'TLS_TRUST_ANCHORS',
+        constantNameCamelCase: 'tlsTrustAnchors',
+        description:
+          'curl-impersonate: Comma-separated TLS trust anchor relative OIDs.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1118',
+      },
+      {
+        constantOriginal: 'CURLOPT_QUIC_INITIAL_PACKET_NUMBER',
+        constantName: 'QUIC_INITIAL_PACKET_NUMBER',
+        constantNameCamelCase: 'quicInitialPacketNumber',
+        description:
+          'curl-impersonate: QUIC initial packet number. -1 selects the Firefox ' +
+          'randomized distribution; non-negative values select a fixed number.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1122',
+      },
+      {
+        constantOriginal: 'CURLOPT_TLS_GREASE_SIGALGS',
+        constantName: 'TLS_GREASE_SIGALGS',
+        constantNameCamelCase: 'tlsGreaseSigalgs',
+        description:
+          'curl-impersonate: Send a GREASE value in the ClientHello ' +
+          'signature_algorithms extension (TCP only), as Chrome 158 does.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/71b5a036cb3dfa390a6625fc74685dae226908b8/patches/curl.patch#L1126',
       },
     ],
   )
